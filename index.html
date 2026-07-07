@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Special Day! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px 0;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .balloon {
+            position: fixed;
+            width: 40px;
+            height: 50px;
+            border-radius: 50% 50% 50% 0;
+            animation: float 8s infinite ease-in;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes float {
+            0% {
+                bottom: -50px;
+                opacity: 1;
+            }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+            }
+        }
+
+        .balloon:nth-child(1) { left: 10%; animation-delay: 0s; background: #FF6B6B; }
+        .balloon:nth-child(2) { left: 20%; animation-delay: 1s; background: #4ECDC4; }
+        .balloon:nth-child(3) { left: 30%; animation-delay: 2s; background: #FFE66D; }
+        .balloon:nth-child(4) { left: 40%; animation-delay: 3s; background: #95E1D3; }
+        .balloon:nth-child(5) { left: 50%; animation-delay: 4s; background: #FF6B6B; }
+        .balloon:nth-child(6) { left: 60%; animation-delay: 5s; background: #4ECDC4; }
+        .balloon:nth-child(7) { left: 70%; animation-delay: 6s; background: #FFE66D; }
+        .balloon:nth-child(8) { left: 80%; animation-delay: 7s; background: #95E1D3; }
+        .balloon:nth-child(9) { left: 90%; animation-delay: 8s; background: #FF6B6B; }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #FFE66D;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .emoji-header {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .message {
+            color: #333;
+            font-size: 1.5em;
+            margin: 30px 0;
+            line-height: 1.6;
+        }
+
+        .personal-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            font-size: 1.3em;
+            font-style: italic;
+        }
+
+        .cake {
+            font-size: 5em;
+            margin: 30px 0;
+            animation: wiggle 1s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .button {
+            background: #FF6B6B;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 10px;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+            display: inline-block;
+            position: relative;
+            z-index: 10;
+            animation: pulse-button 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-button {
+            0%, 100% { box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5); }
+            50% { box-shadow: 0 12px 35px rgba(255, 107, 107, 0.8); }
+        }
+
+        .button:hover {
+            background: #FF5252;
+            transform: scale(1.15);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.8);
+            animation: none;
+        }
+
+        .button:active {
+            transform: scale(1);
+        }
+
+        .stars {
+            font-size: 2em;
+            margin: 20px 0;
+            letter-spacing: 10px;
+            animation: twinkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .countdown {
+            font-size: 2em;
+            color: #764ba2;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .surprise-text {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .surprise-text.show {
+            display: block;
+        }
+
+        .gift {
+            font-size: 4em;
+            display: inline-block;
+            margin: 0 10px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Balloons -->
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="emoji-header">🎉 🎊 🎈</div>
+        
+        <h1>HAPPY BIRTHDAY <br>YA BATAA🎉!</h1>
+        
+        <div class="stars">✨ ⭐ ✨ ⭐ ✨</div>
+        
+        <div class="cake">🎂</div>
+        
+        <div class="message">
+            Wishing you the most amazing birthday ever!
+        </div>
+        <div>
+            <img src="kkkkkk.jpg" width="200" height="200">
+        </div>
+
+        <div class="personal-message">
+            <strong>You deserve all the happiness and joy in the world today!</strong>
+            <p style="margin-top: 15px; font-size: 0.9em;">
+                This is your special day - make it unforgettable! 🌟
+            </p>
+        </div>
+
+        <div class="gift">🎁 🎁 🎁</div>
+
+        <div class="message" style="margin-top: 40px;">
+            Click the button below to get your present! 👇
+        </div>
+
+        <button class="button" onclick="revealSurprise()">🎁 CLICK ME TO GET YOUR PRESENT 🎁</button>
+
+        <div class="surprise-text" id="surpriseText">
+            <div style="font-size: 5em; margin: 40px 0; animation: bounce 2s ease-in-out infinite;">
+                🎁
+            </div>
+            <h2 style="color: #764ba2; font-size: 3.5em; margin: 40px 0;">
+               🥰 احنا هديتك
+            </h2>
+            <div>
+                <img src="we.jpeg" width="250" height="250">
+            </div>
+            <div class="stars">✨ ⭐ ✨ ⭐ ✨</div>
+        </div>
+
+        <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #eee;">
+            <div style="color: #764ba2; font-size: 0.9em; margin-bottom: 15px;">
+                🎵 <strong>Birthday Music</strong> 🎵
+            </div>
+            <audio id="musicControls" style="width: 100%; max-width: 300px; margin: 0 auto;" controls autoplay loop >
+                <source src="happy-birthday.mp3">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <div class="footer">
+            Made with ❤️ for You
+        </div>
+    </div>
+
+    <script>
+        // Auto-play music when page loads
+        window.addEventListener('load', function() {
+            const musicControls = document.getElementById('musicControls');
+            if (musicControls) {
+                musicControls.volume = 0.5; // Set volume to 50%
+                musicControls.loop = true;
+                musicControls.play().catch(function(error) {
+                    console.log("Autoplay blocked by browser - user needs to click play button");
+                });
+            }
+        });
+
+        function revealSurprise() {
+            const surpriseText = document.getElementById('surpriseText');
+            
+            surpriseText.classList.add('show');
+            
+            // Make sure music is playing
+            const musicControls = document.getElementById('musicControls');
+            if (musicControls) {
+                musicControls.play();
+            }
+            
+            // Auto-create some confetti
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = ['#FFE66D', '#FF6B6B', '#4ECDC4', '#95E1D3', '#667eea'][Math.floor(Math.random() * 5)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // Easter egg: create confetti on spacebar
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                createConfetti();
+            }
+        });
+    </script>
+</body>
+</html>
